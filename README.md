@@ -50,3 +50,4 @@ final/
 │       └── slide.js        # Slider home
 └── README.md               # Documentación del proyecto# bohosoul-final
 # bohosoul-final
+# bohosoul-final
