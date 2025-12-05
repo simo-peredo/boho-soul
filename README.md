@@ -48,4 +48,4 @@ final/
 │   └── js/                 # Scripts
 │       ├── main.jpg        # Lógica de interactividad (carrito, botones, productos)
 │       └── slide.js        # Slider home
-└── README.md               # Documentación del proyecto
+└── README.md               # Documentación del proyecto# bohosoul-final
