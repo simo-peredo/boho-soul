@@ -1,0 +1,405 @@
+/* Paleta de colores */ 
+:root { 
+    --color-primario: #d7897f; /* botones principales, precios */ 
+    --color-secundario: #f9b95c; /* acentos, hover */ 
+    --color-terciario: #96c7b3; /* fondos suaves, bordes */ 
+    --color-cuaternario: #6398a9; /* navbar y footer */ 
+    --color-neutral-light: #f5f5f5; /* fondo claro */ 
+    --color-neutral-dark: #212529; /* texto principal */ 
+
+    --font-main: 'Poppins', sans-serif; /* fuente principal */ 
+    --font-secondary: 'Quicksand', sans-serif; /* fuente secundaria */ 
+
+    --font-size-base: 16px; /* tamaño general del texto */ 
+    --font-size-sm: 14px; /* textos pequeños */ 
+    --font-size-lg: 20px; /* textos grandes */ 
+    --font-size-title: 2.5rem; /* títulos principales */ 
+    --font-size-subtitle: 1.5rem; /* subtítulos */ 
+} 
+
+body { 
+    font-family: var(--font-main); 
+    background-color: var(--color-neutral-light); 
+    color: var(--color-neutral-dark); 
+    padding-top: 70px; /* espacio para navbar fija */ 
+} 
+
+/* Navbar */ 
+.navbar { 
+    background-color: var(--color-secundario) !important; 
+} 
+
+.navbar-brand, .nav-link { 
+    color: var(--color-neutral-dark); 
+    font-family: var(--font-main); 
+    font-size: var(--font-size-sm); 
+} 
+
+.nav-link:hover { 
+    color: var(--color-neutral-light) !important; 
+} 
+
+.badge { 
+    background-color: var(--color-cuaternario) !important; 
+} 
+/* hero and slider */ 
+.hero { 
+    margin-top: 0px; 
+} 
+
+/* ====== contenedor slider ====== */ 
+.slider-container { 
+    position: relative; 
+    width: 100%; 
+    height: calc(100vh - 56px); /* ocupa la pantalla menos la navbar */ 
+    min-height: 380px; overflow: 
+    hidden; background:#000; 
+} 
+
+/* slide base (stacked) */ 
+.slide { position: absolute; 
+    inset: 0; 
+    opacity: 0; 
+    transition: opacity .8s ease-in-out, transform 8s linear; 
+    transform: scale(1); display: 
+    flex; align-items: center; 
+    justify-content: center; } 
+    
+.slide.active { 
+    opacity: 1; z-index: 2; 
+} 
+
+/* imagen fondo (cover) + efecto kenburns lento (zoom) */ 
+.slide img { 
+    position: absolute; 
+    inset: 0; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transform-origin: center center; 
+    transition: transform 8s linear; 
+} 
+
+/* cuando el slide está activo, aplicamos un leve zoom */ 
+.slide.active img { 
+    transform: scale(1.06); 
+} 
+
+/* contenido sobre la imagen */ 
+.slide-content { 
+    position: relative; 
+    z-index: 3; 
+    max-width: 900px; 
+    padding: 1.2rem;
+    text-align: center; 
+    color: #fff; 
+    text-shadow: 0 6px 18px rgba(0,0,0,.6); 
+} 
+
+.slide-content h1 { 
+    margin: 0 0 .4rem 0; 
+    font-family: var(--font-secondary); 
+    font-size: clamp(1.8rem, 4.5vw, 3.6rem); 
+    letter-spacing: .6px; 
+} 
+
+.slide-content p { 
+    margin: 0 0 1rem 0; 
+    font-family: var(--font-main); 
+    font-size: clamp(.95rem, 2.2vw, 1.2rem); 
+    opacity: .95; 
+} 
+
+/* botón */ 
+.btn-primary { 
+    display: inline-block; 
+    padding: .6rem 1.2rem; 
+    background-color: var(--color-terciario); 
+    color: #fff; 
+    border-radius: var(--btn-radius); 
+    text-decoration: none; 
+    font-weight: 400; 
+    transition: transform .22s ease, 
+    box-shadow .22s; 
+} 
+    
+.btn-primary:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 30px rgba(99,152,169,.18); 
+    background-color: var(--color-primario); 
+} 
+    
+/* flechas */ 
+.arrow{ 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background: rgba(0,0,0,.45); 
+    color: #fff; 
+    border: none; 
+    width: 48px; 
+    height: 48px; 
+    font-size: 1.6rem; 
+    display: grid; 
+    place-items: center; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    z-index: 4; 
+    transition: background .18s, transform .12s;
+} 
+    
+.arrow:hover { 
+    background: rgba(0,0,0,.75); 
+    transform: scale(1.06); 
+} 
+
+.arrow.left { 
+    left: 16px; 
+} 
+    
+.arrow.right { 
+    right: 16px;
+} 
+
+/* dots */ 
+.dots { 
+    position: absolute; 
+    bottom: 22px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    display:flex; 
+    gap:12px; 
+    z-index: 5;
+} 
+
+.dot { 
+    width: 12px; 
+    height: 12px; 
+    background: rgba(255,255,255,.6); 
+    border-radius: 50%; 
+    border: none; 
+    cursor: pointer; 
+    transition: transform .15s, 
+    background .18s; 
+} 
+
+.dot.active{ 
+    background: linear-gradient(90deg,var(--c3),var(--c4)); 
+    transform: scale(1.2); 
+    box-shadow: 0 6px 14px rgba(102,115,120,.14); 
+} 
+    
+/* accesibilidad: foco visible */ 
+.arrow:focus, .dot:focus, .btn-primary:focus {
+    outline: 3px solid rgba(217,137,127,.18); 
+    outline-offset: 3px; 
+} 
+    
+/* ===== CARDS DE PRODUCTOS — DISEÑO PREMIUM ===== */ 
+.card { 
+    border: none; 
+    border-radius: 18px; overflow: 
+    hidden; background: #fff; 
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08); 
+    transition: transform 0.25s ease, 
+    box-shadow 0.25s ease; 
+} 
+
+.card:hover { 
+    transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.16); 
+}
+
+/* Imagen optimizada y más grande */ 
+.card-img-top { 
+    height: 260px; /* ⬅ mejora principal */ 
+    width: 100%;
+    object-fit: cover;
+    object-position: center; /* mejor encuadre */ 
+    border-top-left-radius: 18px; 
+    border-top-right-radius: 18px; 
+    transition: transform 0.4s ease, filter 0.3s ease; 
+} 
+
+.card:hover .card-img-top { 
+    transform: scale(1.06); filter: brightness(1.05); /* leve brillo elegante */ 
+} 
+
+/* Body limpio y espacioso */ 
+.card-body { 
+    padding: 1.3rem 1.4rem;
+} 
+
+/* Título */ 
+.card-title { 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    color: var(--color-cuaternario); 
+    margin-bottom: 0.4rem; 
+    font-family: var(--font-secondary); 
+} 
+
+/* Descripción corta */ 
+.card-text { 
+    font-size: 0.9rem; 
+    color: #666; 
+    margin-bottom: 1rem; 
+    min-height: 48px; 
+} 
+
+/* Precio */ 
+.card .price { 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    color: var(--color-primario); 
+}
+
+/* Botones */ 
+.card .btn { 
+    border-radius: 10px; 
+    padding: 6px 12px; 
+    font-size: 0.85rem; 
+    transition: all 0.25s ease; 
+} 
+
+/* Botón Comprar */ 
+.btn-success { 
+    background-color: var(--color-primario); border-color: var(--color-primario); 
+} 
+
+.btn-success:hover { 
+    background-color: var(--color-secundario); border-color: var(--color-secundario); transform: scale(1.05); 
+} 
+
+/* Botón Ver */ 
+.btn-outline-secondary { 
+    border-color: var(--color-cuaternario); color: var(--color-cuaternario);
+} 
+
+.btn-outline-secondary:hover { 
+    color: var(--color-primario); 
+    border-color: var(--color-primario); 
+    transform: scale(1.05);
+} 
+
+/* Producto */ 
+.producto .product-title, .producto .product-desc { 
+    font-family: var(--font-main); 
+} 
+
+.producto .product-price { 
+    color:var(--color-primario); 
+    font-weight: bold; 
+    font-family: var(--font-main); 
+} 
+
+.producto .btn-buy { 
+    background-color: var(--color-cuaternario); 
+    border: none; 
+    padding: 10px 15px; 
+    font-family: var(--font-main); 
+    color: var(--color-neutral-light); 
+    border-radius: 5px; 
+} 
+
+.producto .btn-buy:hover { 
+    background-color: var(--color-secundario); 
+    transform: scale(1.05); 
+} 
+
+.producto .price {
+    color: var(--color-terciario);
+}
+
+/* Offcanvas carrito */ 
+.offcanvas-header { 
+    background-color: var(--color-cuaternario); 
+    color: #fff; 
+} 
+
+.offcanvas-body .list-group-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+} 
+
+.offcanvas-body .item-info { 
+    max-width: 60%; 
+} 
+
+/* Footer Boho Soul */ 
+.boho-footer { 
+    background-color: var(--color-cuaternario); 
+    color: var(--color-neutral-light); 
+    border-top: 5px solid var(--color-secundario); 
+} 
+
+.boho-footer-img { 
+    width: 30%; 
+} 
+
+.boho-footer-subtitle { 
+    font-size: 16px; 
+    font-weight: 600; 
+    color: var(--color-neutral-light); 
+    font-family: var(--font-secondary); 
+}
+
+.boho-footer-link { 
+    color: var(--color-secundario); 
+    text-decoration: none; 
+    transition: 0.3s ease; 
+    font-family: var(--font-main); 
+    font-weight: 200; 
+} 
+
+.boho-footer-rrss { 
+    color: var(--color-secundario); 
+    text-decoration: none; 
+    transition: 0.3s ease; 
+} 
+
+.boho-footer-rrss:hover, .boho-footer-link:hover { 
+    color: var(--color-terciario); 
+} 
+
+.boho-footer small { 
+    color: var(--color-neutral-light); 
+} 
+
+.down-footer { 
+    background-color: var(--color-terciario); 
+    color: var(--color-neutral-light); 
+    padding: 19px 0; 
+} 
+
+/* Responsive */ 
+@media (max-width: 992px) { 
+    .slide-content { 
+        padding: 1rem; 
+    } 
+
+    .arrow { 
+        width:40px; 
+        height:40px; 
+        font-size:1.2rem; 
+    }
+}
+
+@media (max-width: 600px) { 
+    .slider-container { 
+        height: 62vh; 
+    } 
+    
+    .slide-content h1 { 
+        font-size: clamp(1.4rem,6vw,2.2rem); 
+    }
+    
+    .slide-content p { 
+        font-size: .95rem; 
+    } 
+    
+    .dots { 
+        gap:8px; 
+        bottom:14px; 
+    }
+}
